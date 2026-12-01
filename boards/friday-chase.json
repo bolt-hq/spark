@@ -1,0 +1,17 @@
+{
+  "id": "friday-chase",
+  "title": "Friday Chase",
+  "theme": "team",
+  "layout": "portrait",
+  "preset": "custom",
+  "spots": [
+    { "id": "gold", "short": "GOLD", "name": "Gold Frame", "color": "#E2B657", "art": "/art/chaser-gold.svg" },
+    { "id": "ice", "short": "ICE", "name": "Ice Parallel", "color": "#9AD7EE", "art": "/art/chaser-ice.svg" },
+    { "id": "violet", "short": "VIOLET", "name": "Violet Auto", "color": "#6E4FA0", "art": "/art/chaser-violet.svg" },
+    { "id": "ember", "short": "EMBER", "name": "Ember Hit", "color": "#C4452D", "art": "/art/chaser-ember.svg" },
+    { "id": "mint", "short": "MINT", "name": "Mint Base", "color": "#7DCEA0", "art": "/art/placeholder-spot.svg" },
+    { "id": "ink", "short": "INK", "name": "Ink Number", "color": "#1C1F26", "art": "/art/spark-mark.svg" },
+    { "id": "copper", "short": "COPPER", "name": "Copper Relic", "color": "#B87333", "art": "/art/chaser-gold.svg" },
+    { "id": "pearl", "short": "PEARL", "name": "Pearl Case", "color": "#F3EDE2", "art": "/art/chaser-ice.svg" }
+  ]
+}

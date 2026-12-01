@@ -1,0 +1,7 @@
+{
+  "id": "mlb-opening",
+  "title": "MLB Opening",
+  "theme": "team",
+  "layout": "landscape",
+  "preset": "mlb"
+}
