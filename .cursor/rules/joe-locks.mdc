@@ -1,0 +1,17 @@
+---
+description: Joe's standing locks; Notion is the source of truth
+alwaysApply: true
+---
+
+# Joe locks
+
+Short copies of standing rules. **Notion is the source of truth** — if this file and a Decisions & Locks row disagree, follow Notion and update this file. Full text lives in [Decisions & Locks](https://app.notion.com/p/a42f0d6faa214b10a73fd3d9f6b70ed0).
+
+- **Usage / one redo round:** One bundled fix list per PR (a single redo round), never drip-fed. Recordings only on the final pass. Tiny fixes go in one short session, never a full rebuild-and-re-record. [Notion](https://app.notion.com/p/4292c1e451178103b67adc25322a4a50)
+- **Overlay / animation QC:** Real 60 fps screen recordings of each animated state, overlay-only (no browser chrome, solid edge to edge), plus frame strips to verify fades (~50 ms). No stitched stills. Never call something fixed until it is live and proven on Joe's real setup (a recording or a log). Report failures plainly; no fallback substitutes. [Notion](https://app.notion.com/p/4292c1e451178196a228efd620e387dd)
+- **Motion:** Spark uses **free Motion** (`motion`, `motion/react`), not Motion+. Motion+ needs a paid private key, and public deploys would fail. Do not add a Motion+ token here. Pulse and NCB overlays still use Motion+. [Notion](https://app.notion.com/p/4292c1e4511781aea29eeef230e5266b)
+- **Theme:** Neon (dark) only for now. A theme and overall design redesign is queued last, after the neon-only cleanup. Research options and let Joe pick before that work.
+- **Research options first:** Before any build, research every real option (cost, billing, features) and let Joe pick. Never default. [Notion](https://app.notion.com/p/4282c1e4511781c98af3c0ca05382ca1)
+- **Approvals:** Nothing merges or installs without Joe's explicit "Go."
+- **Review links:** Only GitHub PRs, Vercel previews, or images. Never cursor.com links.
+- **Decisions:** Present decisions one at a time. Joe is not Terminal-savvy; give plain one-at-a-time steps. Setup/onboarding commands run in Cursor, not on Joe's machine.
