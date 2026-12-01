@@ -38,6 +38,7 @@ img { max-width: 100%; display: block; }
   gap: 16px;
   margin-bottom: 28px;
 }
+.top-links { display: flex; gap: 16px; align-items: center; }
 .brand {
   display: flex;
   align-items: center;
@@ -304,33 +305,19 @@ img { max-width: 100%; display: block; }
   margin-bottom: 4px;
 }
 .tile.is-sold .hero,
-.tile.is-sold .sub,
-.tile.is-sold .tile-art { opacity: 0.3; }
+.tile.is-sold .tile-art { opacity: 0.45; }
 .stamp {
   position: absolute;
-  inset: 12% 8%;
+  inset: 18% 10%;
   margin: 0;
   display: grid;
   place-items: center;
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(20px, 3vw, 64px);
+  font-size: clamp(22px, 3vw, 64px);
   letter-spacing: 0.14em;
-  transform: rotate(-8deg);
   pointer-events: none;
-}
-.stamp.play { animation: sold-stamp 1400ms cubic-bezier(0.16, 1.05, 0.3, 1) both; }
-.tile.is-playing { animation: tile-pop 1400ms ease-out; }
-
-@keyframes sold-stamp {
-  0% { opacity: 0; transform: translateY(-36%) scale(2.1) rotate(-18deg); }
-  55% { opacity: 1; transform: translateY(0) scale(0.94) rotate(-8deg); }
-  100% { opacity: 1; transform: translateY(0) scale(1) rotate(-8deg); }
-}
-@keyframes tile-pop {
-  0% { transform: scale(0.82); filter: brightness(1.85); }
-  55% { transform: scale(1.05); filter: brightness(1.15); }
-  100% { transform: scale(1); filter: brightness(1); }
+  transform-origin: 50% 50%;
 }
 
 .theme-neon {
@@ -348,8 +335,7 @@ img { max-width: 100%; display: block; }
 .theme-neon .sub { color: #b7fff0; }
 .theme-neon .stamp {
   color: #ff4ad8;
-  text-shadow: 0 0 18px rgba(255, 74, 216, 0.85);
-  background: rgba(7, 8, 13, 0.78);
+  background: #120814;
   border-radius: 8px;
 }
 
@@ -364,11 +350,16 @@ img { max-width: 100%; display: block; }
   border-radius: 8px;
   box-shadow: 4px 4px 0 #161616;
 }
-.theme-light .sub { color: #3d3a34; }
+.theme-light .sub {
+  color: #16140f;
+  font-size: clamp(12px, 1.05vw, 18px);
+  font-weight: 600;
+}
+.theme-light .tile.is-sold .sub { opacity: 1; }
 .theme-light .stamp {
-  color: #d01212;
-  background: rgba(255, 253, 248, 0.9);
-  border: 3px solid #d01212;
+  color: #9d0d0d;
+  background: #fffdf8;
+  border: 3px solid #9d0d0d;
   border-radius: 8px;
 }
 
@@ -385,6 +376,80 @@ img { max-width: 100%; display: block; }
 }
 
 .layout-portrait .tile .hero { font-size: clamp(22px, 5vh, 64px); }
+
+.demo-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  padding: 16px;
+  gap: 12px;
+}
+.demo-top { margin-bottom: 0; }
+.demo-boards { display: flex; flex-wrap: wrap; gap: 12px; }
+.demo-boards a { color: var(--muted); text-decoration: none; }
+.demo-boards a[aria-current='page'] { color: var(--lime); }
+.demo-controls {
+  display: grid;
+  grid-template-columns: auto auto minmax(140px, 1fr) minmax(260px, 1.4fr) auto;
+  gap: 10px 12px;
+  align-items: center;
+}
+.demo-controls .meta { grid-column: 1 / -1; margin: 0; }
+.demo-controls > .button { width: auto; }
+.demo-clock {
+  margin: 0;
+  min-width: 6ch;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 32px;
+  font-variant-numeric: tabular-nums;
+}
+.demo-scrub { flex: 1; min-width: 140px; accent-color: var(--lime); }
+.demo-pin { display: flex; gap: 8px; min-width: 0; }
+.demo-pin .button { width: auto; flex: none; }
+.demo-pin input {
+  flex: 1;
+  min-height: 48px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #101114;
+  color: var(--text);
+  padding: 0 14px;
+}
+.demo-stage {
+  position: relative;
+  min-height: 360px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.demo-stage iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+  background: #000;
+}
+.demo-stage-hit {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  cursor: crosshair;
+}
+.demo-stage-hit:focus-visible { outline: 3px solid var(--lime); outline-offset: -3px; }
+.demo-notes ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.demo-notes li { display: flex; gap: 12px; }
+.demo-notes li span {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  color: var(--lime);
+  min-width: 6ch;
+}
+
+@media (max-width: 900px) {
+  .demo-controls { grid-template-columns: auto auto 1fr; }
+  .demo-pin, .demo-controls > .button { grid-column: 1 / -1; }
+}
 
 @media (max-width: 720px) {
   .app-shell { width: min(100% - 20px, 1080px); }

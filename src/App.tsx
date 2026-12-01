@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { findBoard, loadBoardCatalog } from './boards/load';
 import { BoardList } from './pages/BoardList';
 import { ControlPage } from './pages/Control';
+import { DemoPage } from './pages/Demo';
 import { DisplayPage } from './pages/Display';
 import { SetupPage } from './pages/Setup';
 import { parseRoute, type Route } from './routes';
@@ -22,6 +23,7 @@ export function App() {
   }, []);
 
   if (route.name === 'setup') return <SetupPage />;
+  if (route.name === 'demo') return <DemoPage boardId={route.id} />;
   if (route.name === 'list') return <BoardList boards={catalog.boards} issues={catalog.issues} />;
 
   if (route.name === 'control' || route.name === 'live') {

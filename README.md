@@ -18,6 +18,8 @@ Spark is a free, open-source live board for Whatnot card breakers, by Bolt. It i
 
 The board list is `/`. Starter boards are NFL Prime (neon), NBA Matinee (light), MLB Opening (team colors), and Friday Chase (custom spots, portrait).
 
+`/demo` is a no-login review page. Press play, and the clock runs in seconds to the hundredth (`12.34`). Pause it, or drag the scrub bar. Click the board to pin a note at that time, then use **Copy all notes**. Notes stay in this browser. The OBS route `/live/<id>` does not include the clock, the scrub bar, or the notes.
+
 ## Boards, themes, presets
 
 Each file in `boards/` is one board. Presets are `nfl` (32), `nba` (30), `mlb` (30), and `custom`. Themes are `neon`, `light`, and `team`. Layouts are `landscape` and `portrait`. The file format, including CSV import, is in [docs/board-format.md](docs/board-format.md). A blog-style walkthrough with copy-paste agent prompts is in [docs/blog-post-draft.md](docs/blog-post-draft.md).
@@ -45,4 +47,4 @@ npm run build
 
 Whatnot auto-detect, which marks a spot sold from the sale feed, is a Bolt paid upgrade and is not part of this free template.
 
-No license file is included yet. Add one before you treat this repo as a dependency.
+Licensed under MIT. See [LICENSE](LICENSE).

@@ -9,9 +9,14 @@ export function BoardList({ boards, issues }: { boards: Board[]; issues: BoardIs
           <img src="/favicon.svg" alt="" width="28" height="28" />
           <span>Spark</span>
         </a>
-        <a className="text-link" href="/setup">
-          Setup check
-        </a>
+        <span className="top-links">
+          <a className="text-link" href="/demo">
+            Demo
+          </a>
+          <a className="text-link" href="/setup">
+            Setup check
+          </a>
+        </span>
       </header>
       <section className="intro">
         <h1>Live boards</h1>
