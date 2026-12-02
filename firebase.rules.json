@@ -14,7 +14,7 @@
         "spotOverride": {
           ".write": "newData.val() == null || newData.hasChildren()",
           "$index": {
-            ".validate": "newData.hasChildren(['id', 'name']) && newData.child('id').isString() && newData.child('id').val().matches(/^[A-Za-z0-9_-]{1,64}$/) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 80 && (!newData.hasChild('short') || (newData.child('short').isString() && newData.child('short').val().length <= 12)) && (!newData.hasChild('color') || (newData.child('color').isString() && newData.child('color').val().matches(/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/))) && (!newData.hasChild('art') || (newData.child('art').isString() && newData.child('art').val().beginsWith('/art/') && !newData.child('art').val().contains('..') && newData.child('art').val().length <= 180))"
+            ".validate": "newData.hasChildren(['id', 'name']) && newData.child('id').isString() && newData.child('id').val().matches(/^[A-Za-z0-9_-]{1,64}$/) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 80 && (!newData.hasChild('short') || (newData.child('short').isString() && newData.child('short').val().length <= 12)) && !newData.hasChild('color') && (!newData.hasChild('art') || (newData.child('art').isString() && newData.child('art').val().beginsWith('/art/') && !newData.child('art').val().contains('..') && newData.child('art').val().length <= 180))"
           }
         }
       }

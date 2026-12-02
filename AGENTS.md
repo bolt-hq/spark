@@ -10,7 +10,7 @@ Routes: `/setup`, `/live/<id>` (OBS), `/b/<id>` (phone control), `/demo` (no-log
 
 ## Motion and theme
 
-Spark uses **free Motion** (`motion`, `motion/react`), not Motion+. A paid Motion+ key would break public deploys. Keep the neon (dark) theme only for now; a theme redesign is queued last and starts only after Joe picks from researched options.
+Spark uses **free Motion** (`motion`, `motion/react`), not Motion+. A paid Motion+ key would break public deploys. The board is the neon (dark) look. There is no theme switch. A redesign is queued last and starts only after Joe picks from researched options.
 
 ## Joe locks
 

@@ -26,7 +26,7 @@ export interface SyncAdapter {
 
 `setSpotOverride(boardId, null)` clears an imported list and the board falls back to its JSON file.
 
-`Spot` is `{ id, name, short?, color?, art? }` from `src/types.ts`.
+`Spot` is `{ id, name, short?, art? }` from `src/types.ts`.
 
 `checkConnection` is what `/setup` runs. It should fail with a short message when configuration is missing, and it must not include secret values in that message.
 

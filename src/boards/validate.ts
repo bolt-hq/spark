@@ -1,6 +1,5 @@
-import { isHexColor } from '../color';
 import { spotsForPreset } from '../presets';
-import { LAYOUTS, PRESETS, THEMES, type Board, type Layout, type Preset, type Spot, type Theme } from '../types';
+import { LAYOUTS, PRESETS, type Board, type Layout, type Preset, type Spot } from '../types';
 
 const ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 const ART_RE = /^\/art\/[A-Za-z0-9/_-]{1,160}\.[A-Za-z0-9]{2,5}$/;
@@ -24,13 +23,6 @@ export function validateSpot(raw: unknown, index: number): { spot?: Spot; errors
       spot.short = raw.short.trim();
     }
   }
-  if (raw.color !== undefined) {
-    if (typeof raw.color !== 'string' || !isHexColor(raw.color.trim())) {
-      errors.push(`spots[${index}].color must be a hex color like #E31837.`);
-    } else {
-      spot.color = raw.color.trim();
-    }
-  }
   if (raw.art !== undefined) {
     if (typeof raw.art !== 'string' || !ART_RE.test(raw.art.trim()) || raw.art.includes('..')) {
       errors.push(`spots[${index}].art must be a file under /art/, like /art/chaser-gold.svg.`);
@@ -52,10 +44,8 @@ export function validateBoardFile(raw: unknown, fileName: string): { board?: Boa
   if (id && stem !== id) errors.push(`id "${id}" must match the file name ${stem}.json.`);
   if (!title || title.length > 80) errors.push('title must be 1-80 characters.');
 
-  const theme = raw.theme;
   const layout = raw.layout;
   const preset = raw.preset;
-  if (!THEMES.includes(theme as Theme)) errors.push('theme must be neon.');
   if (!LAYOUTS.includes(layout as Layout)) errors.push('layout must be landscape or portrait.');
   if (!PRESETS.includes(preset as Preset)) errors.push('preset must be nfl, nba, mlb, or custom.');
 
@@ -89,7 +79,6 @@ export function validateBoardFile(raw: unknown, fileName: string): { board?: Boa
     board: {
       id,
       title,
-      theme: theme as Theme,
       layout: layout as Layout,
       preset: preset as Preset,
       spots,

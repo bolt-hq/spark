@@ -30,7 +30,7 @@ Redeploy the site after changing them. Vite bakes them in at build time.
 
 - read of `boards/{boardId}`
 - write of `boards/{boardId}/sales/{spotId}` as `{ sold: boolean, updatedAt: number }`
-- write of `boards/{boardId}/spotOverride` as a list of spots (`id`, `name`, optional `short`, `color`, `art`)
+- write of `boards/{boardId}/spotOverride` as a list of spots (`id`, `name`, optional `short`, `art`)
 - read and write of `health/{id}` as `{ ok: true, at: number }`, used by `/setup`
 
 Nothing else can be stored. A static site cannot keep a write password hidden, so anyone who can open the control URL can toggle sales. Put `/live/...` in OBS. Keep `/b/...` off stream.

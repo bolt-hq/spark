@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { loadBoardCatalog } from './load';
 import { validateBoardFile } from './validate';
@@ -7,30 +8,36 @@ test('starter boards expand presets and keep custom spots', () => {
   expect(issues).toEqual([]);
   const byId = Object.fromEntries(boards.map((board) => [board.id, board]));
   expect(byId['nfl-prime'].spots).toHaveLength(32);
-  expect(byId['nfl-prime'].theme).toBe('neon');
-  expect(byId['nba-matinee'].theme).toBe('neon');
   expect(byId['nba-matinee'].spots).toHaveLength(30);
-  expect(byId['mlb-opening'].theme).toBe('neon');
   expect(byId['mlb-opening'].spots).toHaveLength(30);
-  expect(byId['friday-chase'].theme).toBe('neon');
   expect(byId['friday-chase'].layout).toBe('portrait');
   expect(byId['friday-chase'].spots[0].art).toBe('/art/chaser-gold.svg');
 });
 
 test('a custom board without spots is rejected', () => {
   const result = validateBoardFile(
-    { id: 'empty', title: 'Empty', theme: 'neon', layout: 'landscape', preset: 'custom' },
+    { id: 'empty', title: 'Empty', layout: 'landscape', preset: 'custom' },
     'empty.json',
   );
   expect(result.board).toBeUndefined();
   expect(result.errors.join(' ')).toMatch(/spots/);
 });
 
-test('theme and file name are locked to the documented set', () => {
+test('there is no theme switch and no team-color data', () => {
+  const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  const types = readFileSync(new URL('../types.ts', import.meta.url), 'utf8');
+  const pages = ['../pages/BoardList.tsx', '../pages/Control.tsx', '../pages/Display.tsx']
+    .map((file) => readFileSync(new URL(file, import.meta.url), 'utf8'))
+    .join('\n');
+  expect(css).not.toMatch(/theme-light|theme-team|theme-pill|theme-neon/);
+  expect(types).not.toMatch(/theme|color\?/);
+  expect(pages).not.toMatch(/theme-pill|data-theme|spot\.color/);
+});
+
+test('file name is locked to the board id', () => {
   const result = validateBoardFile(
-    { id: 'other', title: 'Other', theme: 'retro', layout: 'landscape', preset: 'nfl' },
+    { id: 'other', title: 'Other', layout: 'landscape', preset: 'nfl' },
     'wrong.json',
   );
-  expect(result.errors.join(' ')).toMatch(/theme/);
   expect(result.errors.join(' ')).toMatch(/file name/);
 });

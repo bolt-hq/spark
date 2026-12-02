@@ -1,4 +1,3 @@
-import { isHexColor } from './color';
 import type { Spot } from './types';
 
 const ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
@@ -65,7 +64,7 @@ export function parseSpotList(text: string): { spots: Spot[]; errors: string[] }
 
   const table = lines.map(parseCsvLine);
   const headerCells = table[0].map((cell) => cell.toLowerCase());
-  const headerNames = ['id', 'name', 'short', 'color', 'art'];
+  const headerNames = ['id', 'name', 'short', 'art'];
   const hasHeader = headerCells.includes('name') && headerCells.every((cell) => headerNames.includes(cell));
   const rows = hasHeader ? table.slice(1) : table;
   const indexOf = (key: string) => (hasHeader ? headerCells.indexOf(key) : -1);
@@ -84,30 +83,23 @@ export function parseSpotList(text: string): { spots: Spot[]; errors: string[] }
     let id = '';
     let name = '';
     let short = '';
-    let color = '';
     let art = '';
 
     if (hasHeader) {
       id = pick('id', -1);
       name = pick('name', -1);
       short = pick('short', -1);
-      color = pick('color', -1);
       art = pick('art', -1);
     } else if (cells.length === 1) {
       name = cells[0];
     } else if (cells.length === 2) {
       id = cells[0];
       name = cells[1];
-    } else if (cells.length === 3) {
-      id = cells[0];
-      name = cells[1];
-      color = cells[2];
     } else {
       id = cells[0];
       name = cells[1];
       short = cells[2] ?? '';
-      color = cells[3] ?? '';
-      art = cells[4] ?? '';
+      art = cells[3] ?? '';
     }
 
     if (!name) {
@@ -131,13 +123,6 @@ export function parseSpotList(text: string): { spots: Spot[]; errors: string[] }
         return;
       }
       spot.short = short;
-    }
-    if (color) {
-      if (!isHexColor(color)) {
-        errors.push(`Line ${lineNo}: color must look like #C8102E.`);
-        return;
-      }
-      spot.color = color;
     }
     if (art) {
       if (!art.startsWith('/art/') || art.includes('..')) {

@@ -10,7 +10,7 @@ test('normalizeLiveState keeps sold flags and ordered spot overrides', () => {
       buf: { sold: false, updatedAt: 11 },
     },
     spotOverride: {
-      '1': { id: 'ice', name: 'Ice', color: '#9AD7EE' },
+      '1': { id: 'ice', name: 'Ice' },
       '0': { id: 'gold', name: 'Gold', art: '/art/chaser-gold.svg' },
       '2': { id: '', name: 'Skip' },
     },

@@ -6,7 +6,6 @@ One JSON file in `boards/` is one board. The file name must match `id`.
 {
   "id": "nfl-prime",
   "title": "NFL Prime",
-  "theme": "neon",
   "layout": "landscape",
   "preset": "nfl"
 }
@@ -16,12 +15,11 @@ One JSON file in `boards/` is one board. The file name must match `id`.
 | --- | --- |
 | `id` | 1–64 letters, numbers, hyphens, underscores. Matches the file name. |
 | `title` | 1–80 characters. Shown on the control screen and the OBS board. |
-| `theme` | `neon` only (dark, cyan and magenta). |
 | `layout` | `landscape` or `portrait`. The OBS URL can override it with `?layout=portrait` or `?layout=landscape`. |
 | `preset` | `nfl`, `nba`, `mlb`, or `custom`. |
 | `spots` | Optional for league presets. Required for `custom`. When present, this list is the board and the preset is not expanded. |
 
-League presets live in `src/presets/nfl.ts`, `nba.ts`, and `mlb.ts` (32, 30, and 30 teams). Each preset spot has `id`, `short`, `name`, and `color`.
+The OBS board is the neon look: a dark field, cyan tile edges, and a magenta SOLD stamp. League presets live in `src/presets/nfl.ts`, `nba.ts`, and `mlb.ts` (32, 30, and 30 teams). Each preset spot has `id`, `short`, and `name`.
 
 ## Spot object
 
@@ -30,7 +28,6 @@ League presets live in `src/presets/nfl.ts`, `nba.ts`, and `mlb.ts` (32, 30, and
   "id": "gold",
   "name": "Gold Frame",
   "short": "GOLD",
-  "color": "#E2B657",
   "art": "/art/chaser-gold.svg"
 }
 ```
@@ -40,7 +37,6 @@ League presets live in `src/presets/nfl.ts`, `nba.ts`, and `mlb.ts` (32, 30, and
 | `id` | yes | Stable key for sold state. Same character rules as a board id. Unique inside the board. |
 | `name` | yes | 1–80 characters. |
 | `short` | no | 1–12 characters. Big label on the OBS tile. Defaults to `name`. |
-| `color` | no | `#RGB` or `#RRGGBB`. Optional metadata on spots and presets; the neon display does not paint tiles from it. |
 | `art` | no | A file under `public/art/`, referenced as `/art/your-file.svg` or `.png`. No `..` and no remote URLs. |
 
 Starter files: `boards/nfl-prime.json`, `boards/nba-matinee.json`, `boards/mlb-opening.json`, `boards/friday-chase.json`. Placeholder art is in `public/art/`.
@@ -70,15 +66,15 @@ Ice Parallel
 ```
 
 ```text
-gold, Gold Frame, #E2B657
+gold, Gold Frame, GOLD
 ```
 
 ```text
-id,name,short,color,art
-gold,Gold Frame,GOLD,#E2B657,/art/chaser-gold.svg
+id,name,short,art
+gold,Gold Frame,GOLD,/art/chaser-gold.svg
 ```
 
-Without a header: one column is a name, two columns are `id, name`, three are `id, name, color`, and further columns are `id, name, short, color, art`. Lines starting with `#` are ignored. Quote a cell that contains a comma.
+Without a header: one column is a name, two columns are `id, name`, and further columns are `id, name, short, art`. Lines starting with `#` are ignored. Quote a cell that contains a comma.
 
 ## Practice
 

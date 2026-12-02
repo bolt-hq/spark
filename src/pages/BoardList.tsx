@@ -39,7 +39,6 @@ export function BoardList({ boards, issues }: { boards: Board[]; issues: BoardIs
       <section className="board-grid">
         {boards.map((board) => (
           <article className="board-card" key={board.id} data-testid={`board-card-${board.id}`}>
-            <p className={`theme-pill theme-pill-${board.theme}`}>{board.theme}</p>
             <h2>{board.title}</h2>
             <p className="meta">
               {board.spots.length} spots · {board.preset} · {board.layout}

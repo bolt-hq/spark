@@ -1,7 +1,6 @@
 {
   "id": "nfl-prime",
   "title": "NFL Prime",
-  "theme": "neon",
   "layout": "landscape",
   "preset": "nfl"
 }

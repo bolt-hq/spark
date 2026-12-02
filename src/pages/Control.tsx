@@ -126,7 +126,6 @@ export function ControlPage({ board }: { board: Board }) {
       </header>
       <section className="control-head">
         <div>
-          <p className={`theme-pill theme-pill-${board.theme}`}>{board.theme}</p>
           <h1>{board.title}</h1>
           <p className="meta">
             {sold} sold · {spots.length - sold} left
@@ -167,11 +166,11 @@ export function ControlPage({ board }: { board: Board }) {
       )}
       <details className="import-box">
         <summary>Import spots (CSV or paste)</summary>
-        <p className="meta">One name per line, or id, name, color. Permanent spot lists still live in the board JSON file.</p>
+        <p className="meta">One name per line, or id, name. Permanent spot lists still live in the board JSON file.</p>
         <textarea
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
-          placeholder={'gold, Gold Hit, #D4A017\nsilver, Silver Hit, #C0C6D1'}
+          placeholder={'gold, Gold Hit\nsilver, Silver Hit'}
           aria-label="Spot list"
           data-testid="import-text"
         />

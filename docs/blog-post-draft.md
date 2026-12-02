@@ -7,17 +7,17 @@ Point the agent at this repo and tell it to read `docs/board-format.md` before i
 ## Create a board
 
 ```text
-Read docs/board-format.md and src/presets/nfl.ts. Add boards/sunday-mixer.json for a board titled "Sunday Mixer". Use id sunday-mixer, theme neon, layout landscape, and preset nfl. Do not copy all 32 teams into the file; omit spots so the preset expands. Do not add a settings screen. Run npm test.
+Read docs/board-format.md and src/presets/nfl.ts. Add boards/sunday-mixer.json for a board titled "Sunday Mixer". Use id sunday-mixer, layout landscape, and preset nfl. Do not copy all 32 teams into the file; omit spots so the preset expands. Do not add a settings screen. Run npm test.
 ```
 
-A smaller break is the same prompt with one extra line: "Include a spots array of these team ids only, copied from the NFL preset with their name, short, and color: KC, BUF, PHI, SF, DAL, BAL, DET, GB."
+A smaller break is the same prompt with one extra line: "Include a spots array of these team ids only, copied from the NFL preset with their name and short: KC, BUF, PHI, SF, DAL, BAL, DET, GB."
 
 For a board that is not a league, set `"preset": "custom"` and list every spot. Custom boards without `spots` fail validation on purpose.
 
 ## Edit spots
 
 ```text
-Read docs/board-format.md. In boards/sunday-mixer.json, replace the full-league preset with a spots array of 10 spots. Keep ids stable if a spot already exists, because sold state in Firebase is keyed by id. Names under 80 characters, short labels under 12, colors as #RRGGBB. Do not build an editing UI. Run npm test.
+Read docs/board-format.md. In boards/sunday-mixer.json, replace the full-league preset with a spots array of 10 spots. Keep ids stable if a spot already exists, because sold state in Firebase is keyed by id. Names under 80 characters, short labels under 12. Do not build an editing UI. Run npm test.
 ```
 
 Renaming a spot is safe. Changing its `id` orphans the old sold flag and starts the new id as unsold. Say that out loud in the prompt when a break is already in progress: "Do not change existing ids."
@@ -30,7 +30,7 @@ To drop an imported list that is covering the file, you do not need the agent. O
 Read the artwork section of docs/blog-post-draft.md and docs/board-format.md. I will put PNG files in public/art/sunday-mixer/, named exactly as the spot id plus .png (for example kc.png). Update only those spots' art fields to /art/sunday-mixer/kc.png. Do not hotlink images. Do not add sound. Run npm test.
 ```
 
-The OBS page shows `art` above the short name when it is set. Spot `color` is optional metadata and does not change the neon tile paint. If a file is missing, the tile shows a broken image, so ask the agent to only reference files that exist.
+The OBS page shows `art` above the short name when it is set. If a file is missing, the tile shows a broken image, so ask the agent to only reference files that exist.
 
 ## Swap the sync provider
 

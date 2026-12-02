@@ -46,9 +46,8 @@ export function DisplayPage({ board, layout }: { board: Board; layout?: Layout }
   return (
     <MotionConfig reducedMotion="never">
       <main
-        className={`display theme-neon layout-${usedLayout}`}
+        className={`display layout-${usedLayout}`}
         data-testid="display-board"
-        data-theme="neon"
         data-layout={usedLayout}
         style={{ ['--cols' as string]: String(columns) }}
       >

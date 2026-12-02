@@ -119,7 +119,6 @@ function normalizeSpot(value: unknown): Spot | null {
   if (typeof record.name !== 'string' || record.name.trim().length === 0 || record.name.length > 80) return null;
   const spot: Spot = { id: record.id, name: record.name.trim() };
   if (typeof record.short === 'string' && record.short.trim()) spot.short = record.short.trim().slice(0, 12);
-  if (typeof record.color === 'string' && /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/.test(record.color)) spot.color = record.color;
   if (typeof record.art === 'string' && record.art.startsWith('/art/') && !record.art.includes('..')) spot.art = record.art;
   return spot;
 }
@@ -186,7 +185,6 @@ function serializeSpots(spots: Spot[]): Array<Record<string, string>> {
   return spots.map((spot) => {
     const payload: Record<string, string> = { id: spot.id, name: spot.name };
     if (spot.short) payload.short = spot.short;
-    if (spot.color) payload.color = spot.color;
     if (spot.art) payload.art = spot.art;
     return payload;
   });

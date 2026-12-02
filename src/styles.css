@@ -117,18 +117,6 @@ img { max-width: 100%; display: block; }
   outline-offset: 2px;
 }
 
-.theme-pill {
-  display: inline-flex;
-  margin: 0;
-  padding: 4px 8px;
-  border-radius: 999px;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: 700;
-}
-.theme-pill-neon { background: #10241f; color: #7dffe0; }
-
 .issues { display: grid; gap: 10px; margin-top: 18px; }
 .issues article { border-color: #6e2a33; }
 .issues ul { margin: 8px 0 0; padding-left: 18px; }
@@ -240,6 +228,11 @@ img { max-width: 100%; display: block; }
   overflow: hidden;
   padding: 10px;
   gap: 8px;
+  background:
+    radial-gradient(900px 420px at 10% -10%, rgba(94, 255, 214, 0.16), transparent 55%),
+    radial-gradient(700px 380px at 110% 0%, rgba(255, 59, 209, 0.14), transparent 50%),
+    #07080d;
+  color: #f3fffb;
 }
 .display-bar {
   display: flex;
@@ -281,6 +274,9 @@ img { max-width: 100%; display: block; }
   text-align: center;
   padding: 6px;
   border-radius: 14px;
+  background: rgba(10, 16, 28, 0.92);
+  border: 1px solid rgba(110, 255, 214, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(255, 59, 209, 0.18), 0 0 24px rgba(80, 255, 210, 0.08);
 }
 .tile .hero {
   margin: 0;
@@ -296,6 +292,7 @@ img { max-width: 100%; display: block; }
   font-size: clamp(8px, 0.85vw, 14px);
   letter-spacing: 0.01em;
   max-width: 100%;
+  color: #b7fff0;
 }
 .tile-art {
   width: min(42%, 72px);
@@ -316,22 +313,6 @@ img { max-width: 100%; display: block; }
   letter-spacing: 0.14em;
   pointer-events: none;
   transform-origin: 50% 50%;
-}
-
-.theme-neon {
-  background:
-    radial-gradient(900px 420px at 10% -10%, rgba(94, 255, 214, 0.16), transparent 55%),
-    radial-gradient(700px 380px at 110% 0%, rgba(255, 59, 209, 0.14), transparent 50%),
-    #07080d;
-  color: #f3fffb;
-}
-.theme-neon .tile {
-  background: rgba(10, 16, 28, 0.92);
-  border: 1px solid rgba(110, 255, 214, 0.55);
-  box-shadow: inset 0 0 0 1px rgba(255, 59, 209, 0.18), 0 0 24px rgba(80, 255, 210, 0.08);
-}
-.theme-neon .sub { color: #b7fff0; }
-.theme-neon .stamp {
   color: #ff4ad8;
   background: #120814;
   border-radius: 8px;

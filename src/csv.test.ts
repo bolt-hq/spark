@@ -9,24 +9,18 @@ describe('parseSpotList', () => {
   });
 
   test('reads a header and quoted commas', () => {
-    const result = parseSpotList('id,name,color,art\ngold,"Gold, Hit",#D4A017,/art/chaser-gold.svg\n');
+    const result = parseSpotList('id,name,short,art\ngold,"Gold, Hit",GOLD,/art/chaser-gold.svg\n');
     expect(result.errors).toEqual([]);
     expect(result.spots[0]).toMatchObject({
       id: 'gold',
       name: 'Gold, Hit',
-      color: '#D4A017',
+      short: 'GOLD',
       art: '/art/chaser-gold.svg',
     });
   });
 
-  test('rejects a bad color and keeps the good row', () => {
-    const result = parseSpotList('gold,Gold,#nope\nice,Ice,#9AD7EE');
-    expect(result.spots.map((spot) => spot.id)).toEqual(['ice']);
-    expect(result.errors[0]).toMatch(/color/);
-  });
-
   test('rejects art that leaves /art/', () => {
-    const result = parseSpotList('id,name,color,art\ngold,Gold,#D4A017,https://example.com/a.png');
+    const result = parseSpotList('id,name,art\ngold,Gold,https://example.com/a.png');
     expect(result.spots).toEqual([]);
     expect(result.errors[0]).toMatch(/\/art\//);
   });
