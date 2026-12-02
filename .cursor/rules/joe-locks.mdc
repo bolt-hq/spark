@@ -13,5 +13,6 @@ Short copies of standing rules. **Notion is the source of truth** — if this fi
 - **Theme:** Neon (dark) only for now. A theme and overall design redesign is queued last, after the neon-only cleanup. Research options and let Joe pick before that work.
 - **Research options first:** Before any build, research every real option (cost, billing, features) and let Joe pick. Never default. [Notion](https://app.notion.com/p/4282c1e4511781c98af3c0ca05382ca1)
 - **Approvals:** Nothing merges or installs without Joe's explicit "Go."
+- **Tickets:** Merging the pull request that closes a Linear ticket marks the ticket Done. Linear's GitHub integration does this. Agents do not mark Done before that merge. A ticket with no pull request stays open until Joe says Done. [Notion](https://app.notion.com/p/42a2c1e45117819c933ecf89e2bea8d3)
 - **Review links:** Only GitHub PRs, Vercel previews, or images. Never cursor.com links.
 - **Decisions:** Present decisions one at a time. Joe is not Terminal-savvy; give plain one-at-a-time steps. Setup/onboarding commands run in Cursor, not on Joe's machine.
