@@ -1,0 +1,56 @@
+{
+  "id": "friday-chase",
+  "title": "Friday Chase",
+  "layout": "portrait",
+  "preset": "custom",
+  "spots": [
+    {
+      "id": "gold",
+      "short": "GOLD",
+      "name": "Gold Frame",
+      "art": "/art/chaser-gold.svg"
+    },
+    {
+      "id": "ice",
+      "short": "ICE",
+      "name": "Ice Parallel",
+      "art": "/art/chaser-ice.svg"
+    },
+    {
+      "id": "violet",
+      "short": "VIOLET",
+      "name": "Violet Auto",
+      "art": "/art/chaser-violet.svg"
+    },
+    {
+      "id": "ember",
+      "short": "EMBER",
+      "name": "Ember Hit",
+      "art": "/art/chaser-ember.svg"
+    },
+    {
+      "id": "mint",
+      "short": "MINT",
+      "name": "Mint Base",
+      "art": "/art/placeholder-spot.svg"
+    },
+    {
+      "id": "ink",
+      "short": "INK",
+      "name": "Ink Number",
+      "art": "/art/spark-mark.svg"
+    },
+    {
+      "id": "copper",
+      "short": "COPPER",
+      "name": "Copper Relic",
+      "art": "/art/chaser-gold.svg"
+    },
+    {
+      "id": "pearl",
+      "short": "PEARL",
+      "name": "Pearl Case",
+      "art": "/art/chaser-ice.svg"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "boards": {
+      "$boardId": {
+        ".read": "$boardId.matches(/^[A-Za-z0-9_-]{1,64}$/)",
+        "sales": {
+          "$spotId": {
+            ".write": "$spotId.matches(/^[A-Za-z0-9_-]{1,64}$/) && (newData.val() == null || (newData.hasChildren(['sold', 'updatedAt']) && newData.child('sold').isBoolean() && newData.child('updatedAt').isNumber() && newData.child('updatedAt').val() > 0))",
+            ".validate": "newData.val() == null || (newData.hasChildren(['sold', 'updatedAt']) && newData.child('sold').isBoolean() && newData.child('updatedAt').isNumber())"
+          }
+        },
+        "spotOverride": {
+          ".write": "newData.val() == null || newData.hasChildren()",
+          "$index": {
+            ".validate": "newData.hasChildren(['id', 'name']) && newData.child('id').isString() && newData.child('id').val().matches(/^[A-Za-z0-9_-]{1,64}$/) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 80 && (!newData.hasChild('short') || (newData.child('short').isString() && newData.child('short').val().length <= 12)) && !newData.hasChild('color') && (!newData.hasChild('art') || (newData.child('art').isString() && newData.child('art').val().beginsWith('/art/') && !newData.child('art').val().contains('..') && newData.child('art').val().length <= 180))"
+          }
+        }
+      }
+    },
+    "health": {
+      "$id": {
+        ".read": "$id.matches(/^[A-Za-z0-9_-]{1,80}$/)",
+        ".write": "$id.matches(/^[A-Za-z0-9_-]{1,80}$/) && (newData.val() == null || (newData.hasChildren(['ok', 'at']) && newData.child('ok').val() === true && newData.child('at').isNumber() && newData.child('at').val() > 0))"
+      }
+    }
+  }
+}
