@@ -1,7 +1,7 @@
 {
   "id": "nba-matinee",
   "title": "NBA Matinee",
-  "theme": "light",
+  "theme": "neon",
   "layout": "landscape",
   "preset": "nba"
 }

@@ -1,4 +1,4 @@
-export const THEMES = ['neon', 'light', 'team'] as const;
+export const THEMES = ['neon'] as const;
 export const LAYOUTS = ['landscape', 'portrait'] as const;
 export const PRESETS = ['nfl', 'nba', 'mlb', 'custom'] as const;
 

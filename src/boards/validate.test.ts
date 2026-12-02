@@ -8,10 +8,11 @@ test('starter boards expand presets and keep custom spots', () => {
   const byId = Object.fromEntries(boards.map((board) => [board.id, board]));
   expect(byId['nfl-prime'].spots).toHaveLength(32);
   expect(byId['nfl-prime'].theme).toBe('neon');
-  expect(byId['nba-matinee'].theme).toBe('light');
+  expect(byId['nba-matinee'].theme).toBe('neon');
   expect(byId['nba-matinee'].spots).toHaveLength(30);
-  expect(byId['mlb-opening'].theme).toBe('team');
+  expect(byId['mlb-opening'].theme).toBe('neon');
   expect(byId['mlb-opening'].spots).toHaveLength(30);
+  expect(byId['friday-chase'].theme).toBe('neon');
   expect(byId['friday-chase'].layout).toBe('portrait');
   expect(byId['friday-chase'].spots[0].art).toBe('/art/chaser-gold.svg');
 });

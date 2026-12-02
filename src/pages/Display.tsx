@@ -1,23 +1,16 @@
 import { useEffect } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { inkFor } from '../color';
 import { gridColumns } from '../grid';
 import type { Board, Layout, Spot } from '../types';
 import { useLiveBoard } from '../useLiveBoard';
 
-const FALLBACK = '#2a2e38';
-
 const enterTransition = { duration: 0.4, ease: [0.22, 0.85, 0.28, 1] as const };
 const exitTransition = { duration: 0.2, ease: [0.4, 0, 0.8, 0.4] as const };
 
-function Tile({ spot, theme, sold }: { spot: Spot; theme: Board['theme']; sold: boolean }) {
-  const teamStyle =
-    theme === 'team'
-      ? { background: spot.color || FALLBACK, color: inkFor(spot.color || FALLBACK) }
-      : undefined;
+function Tile({ spot, sold }: { spot: Spot; sold: boolean }) {
   const hero = spot.short || spot.name;
   return (
-    <article className={`tile ${sold ? 'is-sold' : ''}`} style={teamStyle} data-testid={`tile-${spot.id}`} data-sold={sold ? 'yes' : 'no'}>
+    <article className={`tile ${sold ? 'is-sold' : ''}`} data-testid={`tile-${spot.id}`} data-sold={sold ? 'yes' : 'no'}>
       {spot.art && <img className="tile-art" src={spot.art} alt="" />}
       <p className={`hero ${spot.short ? '' : 'is-name'}`}>{hero}</p>
       {spot.short && <p className="sub">{spot.name}</p>}
@@ -53,9 +46,9 @@ export function DisplayPage({ board, layout }: { board: Board; layout?: Layout }
   return (
     <MotionConfig reducedMotion="never">
       <main
-        className={`display theme-${board.theme} layout-${usedLayout}`}
+        className={`display theme-neon layout-${usedLayout}`}
         data-testid="display-board"
-        data-theme={board.theme}
+        data-theme="neon"
         data-layout={usedLayout}
         style={{ ['--cols' as string]: String(columns) }}
       >
@@ -66,7 +59,7 @@ export function DisplayPage({ board, layout }: { board: Board; layout?: Layout }
         {live.error && <p className="display-error">{live.error}</p>}
         <section className="display-grid" aria-label={board.title}>
           {spots.map((spot) => (
-            <Tile key={spot.id} spot={spot} theme={board.theme} sold={Boolean(live.state.sales[spot.id]?.sold)} />
+            <Tile key={spot.id} spot={spot} sold={Boolean(live.state.sales[spot.id]?.sold)} />
           ))}
         </section>
       </main>

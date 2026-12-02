@@ -9,15 +9,16 @@ test('inkFor picks dark text on gold and white text on navy', () => {
   expect(inkFor('#000000')).toBe('#ffffff');
 });
 
-test('light theme team names clear 4.5:1 on the white tile', () => {
+test('neon theme is the only board theme in CSS', () => {
   const css = readFileSync(new URL('./styles.css', import.meta.url), 'utf8');
-  const name = css.match(/\.theme-light \.sub \{[^}]*color:\s*(#[0-9a-fA-F]{6})/)?.[1];
-  const tile = css.match(/\.theme-light \.tile \{[^}]*background:\s*(#[0-9a-fA-F]{6})/)?.[1];
+  expect(css).toMatch(/\.theme-neon \{/);
+  expect(css).not.toMatch(/\.theme-light/);
+  expect(css).not.toMatch(/\.theme-team/);
+  const name = css.match(/\.theme-neon \.sub \{[^}]*color:\s*(#[0-9a-fA-F]{6})/)?.[1];
   expect(name).toBeTruthy();
-  expect(tile).toBeTruthy();
-  const ratio = contrastRatio(name ?? '#000', tile ?? '#fff');
+  // Tile fill is near-black rgba(10, 16, 28); check sub ink against that solid.
+  const ratio = contrastRatio(name ?? '#000', '#0a101c');
   expect(ratio).toBeGreaterThanOrEqual(4.5);
-  expect(css).toMatch(/\.theme-light \.tile\.is-sold \.sub \{\s*opacity:\s*1/);
 });
 
 test('isHexColor accepts short and long hex', () => {

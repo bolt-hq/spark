@@ -30,7 +30,7 @@ To drop an imported list that is covering the file, you do not need the agent. O
 Read the artwork section of docs/blog-post-draft.md and docs/board-format.md. I will put PNG files in public/art/sunday-mixer/, named exactly as the spot id plus .png (for example kc.png). Update only those spots' art fields to /art/sunday-mixer/kc.png. Do not hotlink images. Do not add sound. Run npm test.
 ```
 
-The OBS page shows `art` above the short name when it is set. The team theme still paints the tile with `color`. If a file is missing, the tile shows a broken image, so ask the agent to only reference files that exist.
+The OBS page shows `art` above the short name when it is set. Spot `color` is optional metadata and does not change the neon tile paint. If a file is missing, the tile shows a broken image, so ask the agent to only reference files that exist.
 
 ## Swap the sync provider
 
@@ -68,7 +68,7 @@ Generate the pictures outside the repo, then drop the files into `public/art/`. 
 - Remove the background so the tile color can show around the object. Midjourney's background removal or Krea's background removal both work. A flat chroma color (pure green or pure magenta) is easier to knock out than a photograph of a desk.
 - Trim to the object, then leave a margin of about 8% so the subject is not touching the edge of the file.
 - Export PNG with transparency, about 800×800. SVG is fine for flat marks you draw yourself. The starter pack in `public/art/` is SVG placeholders you can replace.
-- Check the cutout on both a near-black tile and a paper-white tile. Hairline halos show up on the light theme.
+- Check the cutout on a near-black neon tile. Hairline halos show up against dark fills.
 
 ### Consistent framing
 

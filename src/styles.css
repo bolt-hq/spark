@@ -128,8 +128,6 @@ img { max-width: 100%; display: block; }
   font-weight: 700;
 }
 .theme-pill-neon { background: #10241f; color: #7dffe0; }
-.theme-pill-light { background: #f4efe4; color: #1b1b1b; }
-.theme-pill-team { background: #2a1230; color: #ffb4e6; }
 
 .issues { display: grid; gap: 10px; margin-top: 18px; }
 .issues article { border-color: #6e2a33; }
@@ -336,42 +334,6 @@ img { max-width: 100%; display: block; }
 .theme-neon .stamp {
   color: #ff4ad8;
   background: #120814;
-  border-radius: 8px;
-}
-
-.theme-light {
-  background: #e7e1d4;
-  color: #161616;
-}
-.theme-light .display-bar p { color: #161616; }
-.theme-light .tile {
-  background: #fffdf8;
-  border: 2px solid #161616;
-  border-radius: 8px;
-  box-shadow: 4px 4px 0 #161616;
-}
-.theme-light .sub {
-  color: #16140f;
-  font-size: clamp(12px, 1.05vw, 18px);
-  font-weight: 600;
-}
-.theme-light .tile.is-sold .sub { opacity: 1; }
-.theme-light .stamp {
-  color: #9d0d0d;
-  background: #fffdf8;
-  border: 3px solid #9d0d0d;
-  border-radius: 8px;
-}
-
-.theme-team {
-  background: #090a0c;
-  color: white;
-}
-.theme-team .display-grid { gap: 6px; }
-.theme-team .tile { border-radius: 10px; }
-.theme-team .stamp {
-  color: #141414;
-  background: #f4efe4;
   border-radius: 8px;
 }
 

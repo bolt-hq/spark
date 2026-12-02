@@ -55,7 +55,7 @@ export function validateBoardFile(raw: unknown, fileName: string): { board?: Boa
   const theme = raw.theme;
   const layout = raw.layout;
   const preset = raw.preset;
-  if (!THEMES.includes(theme as Theme)) errors.push('theme must be neon, light, or team.');
+  if (!THEMES.includes(theme as Theme)) errors.push('theme must be neon.');
   if (!LAYOUTS.includes(layout as Layout)) errors.push('layout must be landscape or portrait.');
   if (!PRESETS.includes(preset as Preset)) errors.push('preset must be nfl, nba, mlb, or custom.');
 

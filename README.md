@@ -16,13 +16,13 @@ Spark is a free, open-source live board for Whatnot card breakers, by Bolt. It i
 4. In OBS, add a browser source pointed at `/live/<board-id>` (for example `/live/nfl-prime`). Add `?layout=portrait` when the source is vertical.
 5. On your phone, open `/b/<board-id>` and tap **Sold**. Tap the same spot again to undo.
 
-The board list is `/`. Starter boards are NFL Prime (neon), NBA Matinee (light), MLB Opening (team colors), and Friday Chase (custom spots, portrait).
+The board list is `/`. Starter boards are NFL Prime, NBA Matinee, MLB Opening, and Friday Chase (custom spots, portrait). All boards use the neon theme.
 
 `/demo` is a no-login review page. Press play, and the clock runs in seconds to the hundredth (`12.34`). Pause it, or drag the scrub bar. Click the board to pin a note at that time, then use **Copy all notes**. Notes stay in this browser. The OBS route `/live/<id>` does not include the clock, the scrub bar, or the notes.
 
 ## Boards, themes, presets
 
-Each file in `boards/` is one board. Presets are `nfl` (32), `nba` (30), `mlb` (30), and `custom`. Themes are `neon`, `light`, and `team`. Layouts are `landscape` and `portrait`. The file format, including CSV import, is in [docs/board-format.md](docs/board-format.md). A blog-style walkthrough with copy-paste agent prompts is in [docs/blog-post-draft.md](docs/blog-post-draft.md).
+Each file in `boards/` is one board. Presets are `nfl` (32), `nba` (30), `mlb` (30), and `custom`. Theme is `neon` only. Layouts are `landscape` and `portrait`. The file format, including CSV import, is in [docs/board-format.md](docs/board-format.md). A blog-style walkthrough with copy-paste agent prompts is in [docs/blog-post-draft.md](docs/blog-post-draft.md).
 
 The control screen is built for a phone. **Practice** toggles spots in this browser only, so the OBS view does not change. Refreshing restores live sales from Firebase and practice sales from this device. **Import spots** accepts a CSV or a pasted name list and pushes it to the live board; **Reset to file** returns to the JSON. Permanent edits still belong in the file.
 
