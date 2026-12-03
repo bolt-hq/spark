@@ -1,3 +1,11 @@
+# Set up Spark
+
+Paste this once. The agent creates the free Firebase database, deploys the site, and stops for the browser sign-in.
+
+```text
+Set up Spark for me from https://github.com/bolt-hq/spark. Read docs/setup.md and firebase.json. Create a free Firebase project, create a Realtime Database, and publish firebase.rules.json. Do not enable Auth or Storage, and do not add a server. Put the five VITE_FIREBASE_* values in the host environment, never in git, and never print them. Deploy the site. Open /setup and stop when it says Connected. Then give me two links only: the OBS browser source /live/nfl-prime at 1920x1080, and the phone control /b/nfl-prime. Tell me to keep the phone link off stream. When a browser opens for Firebase or Vercel, stop and let me sign in. That is the only step I will do.
+```
+
 # Customize Spark with an AI agent
 
 Spark has no editor. A board is a JSON file, art is a file in `public/art/`, and the live sold flags move through one sync adapter. That is a good job for an agent: the contract is small, the files are plain, and a bad edit shows up on the board list as an error instead of a half-saved form.
