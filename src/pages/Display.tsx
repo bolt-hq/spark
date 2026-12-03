@@ -1,11 +1,9 @@
-import { useEffect } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { gridColumns } from '../grid';
+import { salesToFlags, soldEdges } from '../sales';
 import type { Board, Layout, Spot } from '../types';
 import { useLiveBoard } from '../useLiveBoard';
-
-const enterTransition = { duration: 0.4, ease: [0.22, 0.85, 0.28, 1] as const };
-const exitTransition = { duration: 0.2, ease: [0.4, 0, 0.8, 0.4] as const };
+import { LockdownSold } from './LockdownSold';
 
 function Tile({ spot, sold }: { spot: Spot; sold: boolean }) {
   const hero = spot.short || spot.name;
@@ -14,21 +12,11 @@ function Tile({ spot, sold }: { spot: Spot; sold: boolean }) {
       {spot.art && <img className="tile-art" src={spot.art} alt="" />}
       <p className={`hero ${spot.short ? '' : 'is-name'}`}>{hero}</p>
       {spot.short && <p className="sub">{spot.name}</p>}
-      <AnimatePresence initial={false}>
-        {sold ? (
-          <motion.p
-            key="sold"
-            className="stamp"
-            data-testid={`stamp-${spot.id}`}
-            initial={{ opacity: 0, scale: 0.4, rotate: -22 }}
-            animate={{ opacity: 1, scale: 1, rotate: -8 }}
-            exit={{ opacity: 0, scale: 0.55, rotate: 4, transition: exitTransition }}
-            transition={enterTransition}
-          >
-            SOLD
-          </motion.p>
-        ) : null}
-      </AnimatePresence>
+      {sold ? (
+        <p className="stamp" data-testid={`stamp-${spot.id}`}>
+          SOLD
+        </p>
+      ) : null}
     </article>
   );
 }
@@ -38,32 +26,56 @@ export function DisplayPage({ board, layout }: { board: Board; layout?: Layout }
   const spots = live.state.spotOverride ?? board.spots;
   const usedLayout = layout ?? board.layout;
   const columns = gridColumns(spots.length, usedLayout);
+  const seen = useRef(false);
+  const previous = useRef<Record<string, boolean> | null>(null);
+  const [queue, setQueue] = useState<Spot[]>([]);
+  const finish = useCallback((id: string) => {
+    setQueue((current) => current.filter((spot) => spot.id !== id));
+  }, []);
 
   useEffect(() => {
     document.title = `${board.title} · Spark live`;
   }, [board.title]);
 
+  useEffect(() => {
+    if (!live.ready) return;
+    const flags = salesToFlags(live.state.sales);
+    if (!seen.current) {
+      seen.current = true;
+      previous.current = flags;
+      return;
+    }
+    const edges = soldEdges(previous.current, flags);
+    previous.current = flags;
+    setQueue((current) => {
+      const kept = current.filter((spot) => flags[spot.id]);
+      const added = spots.filter((spot) => edges.includes(spot.id) && !kept.some((item) => item.id === spot.id));
+      return [...kept, ...added];
+    });
+  }, [live.ready, live.state.sales, spots]);
+
+  const playing = queue[0];
+
   return (
-    <MotionConfig reducedMotion="never">
-      <main
-        className={`display layout-${usedLayout}`}
-        data-testid="display-board"
-        data-layout={usedLayout}
-        style={{ ['--cols' as string]: String(columns) }}
-      >
-        <header className="display-bar">
-          <div>
-            <p>{board.title}</p>
-            {live.error && <p className="display-error">{live.error}</p>}
-          </div>
-          <span className={`live-dot ${live.ready ? 'is-on' : ''} ${live.error ? 'is-off' : ''}`} title={live.error ?? 'Live'} />
-        </header>
-        <section className="display-grid" aria-label={board.title}>
-          {spots.map((spot) => (
-            <Tile key={spot.id} spot={spot} sold={Boolean(live.state.sales[spot.id]?.sold)} />
-          ))}
-        </section>
-      </main>
-    </MotionConfig>
+    <main
+      className={`display layout-${usedLayout}`}
+      data-testid="display-board"
+      data-layout={usedLayout}
+      style={{ ['--cols' as string]: String(columns) }}
+    >
+      <header className="display-bar">
+        <div>
+          <p>{board.title}</p>
+          {live.error && <p className="display-error">{live.error}</p>}
+        </div>
+        <span className={`live-dot ${live.ready ? 'is-on' : ''} ${live.error ? 'is-off' : ''}`} title={live.error ?? 'Live'} />
+      </header>
+      <section className="display-grid" aria-label={board.title}>
+        {spots.map((spot) => (
+          <Tile key={spot.id} spot={spot} sold={Boolean(live.state.sales[spot.id]?.sold)} />
+        ))}
+      </section>
+      {playing ? <LockdownSold spot={playing} title={board.title} onDone={finish} /> : null}
+    </main>
   );
 }
