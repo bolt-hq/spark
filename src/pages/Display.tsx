@@ -52,10 +52,12 @@ export function DisplayPage({ board, layout }: { board: Board; layout?: Layout }
         style={{ ['--cols' as string]: String(columns) }}
       >
         <header className="display-bar">
-          <p>{board.title}</p>
+          <div>
+            <p>{board.title}</p>
+            {live.error && <p className="display-error">{live.error}</p>}
+          </div>
           <span className={`live-dot ${live.ready ? 'is-on' : ''} ${live.error ? 'is-off' : ''}`} title={live.error ?? 'Live'} />
         </header>
-        {live.error && <p className="display-error">{live.error}</p>}
         <section className="display-grid" aria-label={board.title}>
           {spots.map((spot) => (
             <Tile key={spot.id} spot={spot} sold={Boolean(live.state.sales[spot.id]?.sold)} />
