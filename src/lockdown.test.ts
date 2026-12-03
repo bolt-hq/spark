@@ -1,18 +1,21 @@
 import { expect, test } from 'vitest';
-import { LOCKDOWN_OUTRO_S, lockdownAperture, lockdownName, lockdownRise } from './lockdown';
+import { lockdownMarks, lockdownOtbDoneMs, lockdownOutroStartMs } from './lockdown';
 
-test('lockdown rise matches the aperture card clock', () => {
-  expect(lockdownRise.delay).toBe(0.5);
-  expect(lockdownRise.duration).toBe(0.58);
-  expect(lockdownRise.ease).toEqual([0.16, 1, 0.3, 1]);
-  expect(lockdownRise.from).toEqual({ opacity: 0, y: 32, scale: 0.96 });
-  expect(lockdownRise.to).toEqual({ opacity: 1, y: 0, scale: 1 });
+test('lockdown hold starts when OFF THE BOARD has landed', () => {
+  expect(lockdownOtbDoneMs()).toBe(1730);
+  expect(lockdownMarks.holdMs).toBe(1730);
 });
 
-test('lockdown aperture, letters, and leave keep their clocks', () => {
-  expect(lockdownAperture.duration).toBe(0.5);
-  expect(lockdownAperture.ease).toEqual([0.215, 0.61, 0.355, 1]);
-  expect(lockdownName.stagger).toBe(0.02);
-  expect(lockdownName.ease).toEqual([0.34, 1.56, 0.64, 1]);
-  expect(LOCKDOWN_OUTRO_S).toBe(0.9);
+test('lockdown leave starts after the 1.6s hold and lasts 900ms', () => {
+  expect(lockdownOutroStartMs()).toBe(3330);
+  expect(lockdownMarks.outroMs).toBe(3330);
+  expect(lockdownMarks.endMs).toBe(4230);
+});
+
+test('lockdown beats stay in aperture order', () => {
+  expect(lockdownMarks.apertureMs).toBeLessThan(lockdownMarks.riseMs);
+  expect(lockdownMarks.riseMs).toBeLessThan(lockdownMarks.tapeMs);
+  expect(lockdownMarks.tapeMs).toBeLessThan(lockdownMarks.otbMs);
+  expect(lockdownMarks.otbMs).toBeLessThan(lockdownMarks.holdMs);
+  expect(lockdownMarks.holdMs).toBeLessThan(lockdownMarks.outroMs);
 });

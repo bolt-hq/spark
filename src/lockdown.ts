@@ -1,34 +1,38 @@
 /**
- * Lockdown sold motion, from the Pulse aperture clock.
- * Rise: t=0.5, 580ms, expo, no bounce.
- * Aperture: 500ms from the center.
- * Name letters: t=0.5, 500ms, 20ms stagger.
- * Leave: 900ms.
+ * Lockdown sold clock, from the Pulse aperture play.
+ * Aperture opens from the center, the card rises at 0.5s, the tape at 0.8s,
+ * OFF THE BOARD at 1.0s, then a 1.6s hold and a 900ms leave.
  */
-export const lockdownEase = [0.16, 1, 0.3, 1] as const;
-export const lockdownApertureEase = [0.215, 0.61, 0.355, 1] as const;
-export const lockdownNameEase = [0.34, 1.56, 0.64, 1] as const;
+export const LOCKDOWN_EASE = [0.16, 1, 0.3, 1] as const;
+export const LOCKDOWN_EASE_OUT = [0.215, 0.61, 0.355, 1] as const;
+export const LOCKDOWN_SPRING = [0.34, 1.56, 0.64, 1] as const;
 
-export const lockdownAperture = {
-  duration: 0.5,
-  ease: lockdownApertureEase,
+export const LOCKDOWN_INK = '#D2FC51';
+export const LOCKDOWN_HOLD_MS = 1600;
+export const LOCKDOWN_OUTRO_MS = 900;
+
+const OTB_START_S = 1;
+const OTB_STAGGER_S = 0.14;
+const OTB_DURATION_S = 0.45;
+const OTB_WORDS = 3;
+
+/** When the last OFF THE BOARD word has landed. */
+export function lockdownOtbDoneMs(): number {
+  return (OTB_START_S + OTB_STAGGER_S * (OTB_WORDS - 1) + OTB_DURATION_S) * 1000;
+}
+
+/** When the leave starts. */
+export function lockdownOutroStartMs(): number {
+  return lockdownOtbDoneMs() + LOCKDOWN_HOLD_MS;
+}
+
+export const lockdownMarks = {
+  apertureMs: 0,
+  riseMs: 500,
+  tapeMs: 800,
+  showMs: 1000,
+  otbMs: 1000,
+  holdMs: lockdownOtbDoneMs(),
+  outroMs: lockdownOutroStartMs(),
+  endMs: lockdownOutroStartMs() + LOCKDOWN_OUTRO_MS,
 } as const;
-
-export const lockdownRise = {
-  delay: 0.5,
-  duration: 0.58,
-  ease: lockdownEase,
-  from: { opacity: 0, y: 32, scale: 0.96 },
-  to: { opacity: 1, y: 0, scale: 1 },
-} as const;
-
-export const lockdownName = {
-  delay: 0.5,
-  duration: 0.5,
-  stagger: 0.02,
-  ease: lockdownNameEase,
-  from: { opacity: 0, scale: 1.5 },
-  to: { opacity: 1, scale: 1 },
-} as const;
-
-export const LOCKDOWN_OUTRO_S = 0.9;
