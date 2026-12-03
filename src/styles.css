@@ -255,7 +255,14 @@ img { max-width: 100%; display: block; }
 }
 .live-dot.is-on { background: #b6ff4a; }
 .live-dot.is-off { background: #ff5c6c; }
-.display-error { margin: 0; color: #ffd0d4; }
+.display-bar .display-error {
+  margin: 0;
+  color: #ffd0d4;
+  letter-spacing: 0;
+  text-transform: none;
+  font-family: var(--font);
+  font-size: 14px;
+}
 .display-grid {
   min-height: 0;
   display: grid;
