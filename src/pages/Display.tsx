@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { gridColumns } from '../grid';
+import { LOCKDOWN_OUTRO_S, lockdownAperture, lockdownEase, lockdownName, lockdownRise } from '../lockdown';
 import type { Board, Layout, Spot } from '../types';
 import { useLiveBoard } from '../useLiveBoard';
 
-const enterTransition = { duration: 0.4, ease: [0.22, 0.85, 0.28, 1] as const };
-const exitTransition = { duration: 0.2, ease: [0.4, 0, 0.8, 0.4] as const };
+const SOLD = 'SOLD';
 
 function Tile({ spot, sold }: { spot: Spot; sold: boolean }) {
   const hero = spot.short || spot.name;
@@ -16,17 +16,44 @@ function Tile({ spot, sold }: { spot: Spot; sold: boolean }) {
       {spot.short && <p className="sub">{spot.name}</p>}
       <AnimatePresence initial={false}>
         {sold ? (
-          <motion.p
+          <motion.div
             key="sold"
             className="stamp"
             data-testid={`stamp-${spot.id}`}
-            initial={{ opacity: 0, scale: 0.4, rotate: -22 }}
-            animate={{ opacity: 1, scale: 1, rotate: -8 }}
-            exit={{ opacity: 0, scale: 0.55, rotate: 4, transition: exitTransition }}
-            transition={enterTransition}
+            initial={lockdownRise.from}
+            animate={lockdownRise.to}
+            exit={{
+              opacity: 0,
+              y: 30,
+              scale: 0.96,
+              transition: { duration: LOCKDOWN_OUTRO_S, ease: lockdownEase },
+            }}
+            transition={{ duration: lockdownRise.duration, delay: lockdownRise.delay, ease: lockdownRise.ease }}
           >
-            SOLD
-          </motion.p>
+            <motion.span
+              className="stamp-aperture"
+              aria-hidden="true"
+              initial={{ opacity: 0, clipPath: 'inset(50% 50% 50% 50%)' }}
+              animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
+              transition={lockdownAperture}
+            />
+            <p className="stamp-word">
+              {SOLD.split('').map((letter, index) => (
+                <motion.span
+                  key={letter}
+                  initial={lockdownName.from}
+                  animate={lockdownName.to}
+                  transition={{
+                    duration: lockdownName.duration,
+                    delay: lockdownName.delay + index * lockdownName.stagger,
+                    ease: lockdownName.ease,
+                  }}
+                >
+                  {letter}
+                </motion.span>
+              ))}
+            </p>
+          </motion.div>
         ) : null}
       </AnimatePresence>
     </article>
